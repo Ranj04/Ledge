@@ -56,3 +56,26 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the app image
+        run: docker build -f docker/app.Dockerfile -t memoryledger-app .
+      - name: Without API_KEYS on 0.0.0.0 the container refuses to start
+        run: |
+          if docker run --rm memoryledger-app; then
+            echo "the container started in open mode on a public bind" >&2
+            exit 1
+          fi
+      - name: With API_KEYS the ledger migrates and /ready answers
+        # /ready reads the ledger, so it fails if migrations/ is missing from the image.
+        run: |
+          docker run -d --name app -p 8000:8000 -e API_KEYS=ci-key:stu_maya_chen memoryledger-app
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ready; then exit 0; fi
+            sleep 2
+          done
+          docker logs app
+          exit 1
