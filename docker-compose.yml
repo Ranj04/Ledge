@@ -12,7 +12,7 @@
 # container and is published on 8077, so nothing has to be reconfigured and our
 # app keeps the port every document already refers to.
 #
-#     our service   host 8000
+#     our service   host 127.0.0.1:8000
 #     EverOS        host 127.0.0.1:8077 -> container 8000
 #
 # AUTH. The app container binds 0.0.0.0, so it refuses to start unless API_KEYS
@@ -59,7 +59,9 @@ services:
       context: .
       dockerfile: docker/app.Dockerfile
     ports:
-      - "8000:8000"
+      # Loopback only: API keys travel in plain HTTP headers. To serve other
+      # machines, put a TLS-terminating proxy in front rather than widening this.
+      - "127.0.0.1:8000:8000"
     environment:
       HOST: 0.0.0.0
       # token:tenant pairs, comma-separated. Required: see AUTH above.

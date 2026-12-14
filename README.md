@@ -91,9 +91,10 @@ docker compose up -d everos    # published on 127.0.0.1:8077
 curl localhost:8077/health
 ```
 
-`docker compose up -d` builds and starts the app as well. Inside its container the app binds
-`0.0.0.0`, so it refuses to start until `API_KEYS` is set in `.env` (comma-separated
-`token:tenant` pairs; a tenant of `*` is an admin key), and the browser UI then asks for a key.
+`docker compose up -d` builds and starts the app as well, published on `127.0.0.1:8000`. Inside
+its container the app binds `0.0.0.0`, so it refuses to start until `API_KEYS` is set in `.env`
+(comma-separated `token:tenant` pairs; a tenant of `*` is an admin key), and the browser UI then
+asks for a key.
 Run directly with `python -m app`, the service binds `127.0.0.1` and needs no key; that open mode
 only answers clients on the same machine (`DECISIONS.md` D51).
 
