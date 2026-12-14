@@ -7,7 +7,7 @@
 # The container binds 0.0.0.0, so the service refuses to start unless API_KEYS
 # is set (DECISIONS.md D51). Pass it through .env; see .env.example.
 
-FROM node:20-slim AS web
+FROM node:26-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 # npm ci only: a lockfile that has drifted from package.json must fail the
