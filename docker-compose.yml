@@ -19,8 +19,10 @@
 # is set in .env (DECISIONS.md D51). EverOS has no auth of its own, so it is
 # published on loopback only; the app reaches it over the compose network.
 #
-# Cloud remains a one-line fallback: set EVEROS_BASE_URL back to
+# Cloud remains a one-line fallback: set EVEROS_DOCKER_BASE_URL to
 # https://api.evermind.ai with EVEROS_API_KEY. Same client, same code path.
+# (EVEROS_BASE_URL in .env is the host-side URL, localhost:8077, which inside
+# the app container would point at the container itself.)
 
 services:
   everos:
@@ -66,7 +68,7 @@ services:
       EVEROS_PROVIDER: ${EVEROS_PROVIDER:-sim}
       LEDGER_PROVIDER: ${LEDGER_PROVIDER:-sqlite}
       # Container-to-container, so the service name rather than localhost.
-      EVEROS_BASE_URL: ${EVEROS_BASE_URL:-http://everos:8000}
+      EVEROS_BASE_URL: ${EVEROS_DOCKER_BASE_URL:-http://everos:8000}
       EVEROS_API_KEY: ${EVEROS_API_KEY:-}
       SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:-}
       SNOWFLAKE_PAT: ${SNOWFLAKE_PAT:-}
