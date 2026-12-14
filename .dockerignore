@@ -1,0 +1,21 @@
+# Keep secrets, local state and host-built artefacts out of the build context.
+.git
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+node_modules
+web/node_modules
+web/dist
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.duckdb
+data/*.duckdb.wal
+.review
+.sol
+_protocol
