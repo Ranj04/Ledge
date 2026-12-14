@@ -7,4 +7,4 @@
 # (>=24.0.0, no cap). Everything from 3.12.4 through 4.3.0 caps pyOpenSSL at
 # <25 or <26, and an older pyOpenSSL against a current cryptography fails at
 # import with a missing X509_V_FLAG_NOTIFY_POLICY. Resolved to 4.7.3 on 2026-09-10.
-snowflake-connector-python>=4.4
+snowflake-connector-python>=5.4.0
