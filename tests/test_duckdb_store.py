@@ -250,6 +250,12 @@ async def test_every_rollup_view_reads_back_and_agrees_with_the_store(tmp_path):
     )
 
 
+async def test_an_unknown_rollup_view_is_rejected(tmp_path):
+    duck = DuckDBLedgerStore(tmp_path / "ledger.duckdb")
+    with pytest.raises(ValueError, match="unknown rollup view"):
+        await duck.view("V_NOT_A_ROLLUP")
+
+
 # ---------------------------------------------------------------------------
 # The lifecycle contract, on the third backend
 # ---------------------------------------------------------------------------

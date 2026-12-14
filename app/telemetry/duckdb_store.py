@@ -43,6 +43,12 @@ from app.telemetry.sqlite_store import (
 )
 
 ROLLUPS = Path(__file__).resolve().parents[2] / "sql" / "02_rollups.sql"
+ROLLUP_VIEWS = frozenset({
+    "V_MEMORY_MONTHLY_COST",
+    "V_CACHE_HIT_BY_TIER",
+    "V_MODE_COMPARISON",
+    "V_EVICTION_CANDIDATES",
+})
 
 
 class MigratableConnection:
@@ -171,6 +177,8 @@ class DuckDBLedgerStore:
 
     async def view(self, name: str) -> list[dict[str, Any]]:
         """Every row of one rollup view from `sql/02_rollups.sql`."""
+        if name not in ROLLUP_VIEWS:
+            raise ValueError(f"unknown rollup view: {name}")
         return await self._run(self._query, f"SELECT * FROM {name}")
 
     async def record_call(
