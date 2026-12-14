@@ -15,7 +15,7 @@ from app.telemetry import lifecycle
 from app.telemetry.sqlite_store import SqliteLedgerStore
 
 USER = "stu_test"
-NOW = datetime(2026, 9, 10, 12, 0, tzinfo=UTC)
+NOW = datetime.now(UTC)
 LATER = NOW + timedelta(days=3)
 
 

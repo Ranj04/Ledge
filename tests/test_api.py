@@ -529,9 +529,11 @@ async def test_the_spa_route_will_not_serve_a_file_outside_the_dist_directory():
 async def _evidence_for_eviction(store, memory_id: str, user_id: str) -> None:
     """A ledger that has seen `memory_id` injected for `user_id` and holds an
     `evict` verdict against it — what makes a memory a proposal."""
+    from datetime import UTC, datetime
+
     from app.contracts import CallRecord, InjectionRecord
 
-    ts = "2026-09-10T12:00:00Z"
+    ts = datetime.now(UTC).isoformat().replace("+00:00", "Z")
     await store.upsert_memories([{
         "memory_id": memory_id, "user_id": user_id, "memory_type": "fact",
         "content_hash": "0" * 16, "tier": 3, "stable_calls": 0, "tokens": 40,
