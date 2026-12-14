@@ -16,7 +16,7 @@ import time
 from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app import memory_types
@@ -503,7 +503,9 @@ async def session_reset(session_id: str, principal: Authenticated) -> dict[str, 
 
 
 @router.get("/ledger/memory-costs")
-async def memory_costs(principal: Authenticated, days: int = 30) -> list[dict[str, Any]]:
+async def memory_costs(
+    principal: Authenticated, days: int = Query(30, ge=1, le=365)
+) -> list[dict[str, Any]]:
     return await svc().ledger.memory_costs(user_id=principal.tenant_id, days=days)
 
 
