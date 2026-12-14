@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api import auth
 from app.api.limits import RateLimiter, SpendCeiling
 from app.api.routes import router
 from app.api.service import get_service
@@ -43,9 +44,11 @@ async def lifespan(app: FastAPI):
         settings.ledger_provider,
         settings.cortex_model,
     )
-    if not os.environ.get("API_KEYS", "").strip():
+    auth.refuse_open_mode_off_loopback()
+    if auth.open_mode():
         logging.getLogger("memoryledger").warning(
-            "authentication is in open mode; set API_KEYS to require credentials"
+            "authentication is in open mode (loopback clients only); "
+            "set API_KEYS to require credentials"
         )
     if not WEB_DIST.exists():
         logging.getLogger("memoryledger").warning(

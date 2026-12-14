@@ -26,7 +26,9 @@ OPEN_PATHS = {"/api/status"}
 
 
 def _principal(request) -> Principal:
-    principal = principal_for_key(request.headers.get("X-API-Key"))
+    principal = principal_for_key(
+        request.headers.get("X-API-Key"), request.client.host if request.client else None
+    )
     request.state.principal = principal
     return principal
 

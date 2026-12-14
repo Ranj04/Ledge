@@ -1777,3 +1777,15 @@ the test environment's `CORTEX_MODEL` explicitly and is untouched; the four comm
 `results/*.json` keep the label they were generated under (`results/README.md` now says why);
 `app/cortex/real_client.py`'s list of ids Cortex exposed on 2026-08-06 and the dated pricing
 comment in `app/config.py` are records of what was checked and stay as written.
+
+### D51 — 2026-12-14 — open mode fails closed off loopback
+
+With `API_KEYS` unset every request got an admin principal, and `docker-compose.yml` binds the app
+to `0.0.0.0` without passing `API_KEYS`, so anyone on the network could read every tenant's ledger
+and, on a live provider, spend the inference budget. Open mode stays for local development and is
+now limited to it in two places. At startup (`app/api/main.py` lifespan) the service refuses to
+start when `API_KEYS` is unset and `HOST` is not a loopback address. Per request
+(`app/api/auth.py`), open mode answers only loopback peers, because `uvicorn --host 0.0.0.0`
+launched directly never reads `HOST`. A reverse proxy on the same machine still looks like a
+loopback peer, so anything published through one must set `API_KEYS`. The default
+`python -m app` path binds `127.0.0.1` and works exactly as before.
