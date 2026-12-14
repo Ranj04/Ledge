@@ -87,9 +87,15 @@ For the real memory layer, EverOS runs self-hosted alongside (free, no per-opera
 no network hop):
 
 ```bash
-docker compose up -d everos    # published on host port 8077
+docker compose up -d everos    # published on 127.0.0.1:8077
 curl localhost:8077/health
 ```
+
+`docker compose up -d` builds and starts the app as well. Inside its container the app binds
+`0.0.0.0`, so it refuses to start until `API_KEYS` is set in `.env` (comma-separated
+`token:tenant` pairs; a tenant of `*` is an admin key), and the browser UI then asks for a key.
+Run directly with `python -m app`, the service binds `127.0.0.1` and needs no key; that open mode
+only answers clients on the same machine (`DECISIONS.md` D51).
 
 ## What a careful reader will find
 
@@ -108,7 +114,8 @@ curl localhost:8077/health
   measured seven points worse than implicit caching on OpenAI, and the code follows the
   measurement rather than the design.
 
-288 tests pass in CI on every push; the 76 adversarial tests pass locally. The repository is
+299 tests pass in CI on every push; 75 of the 76 cross-review tests pass locally, and the 76th
+skips on a fresh clone because it reads a gitignored review artifact. The repository is
 named `Ledge`; the Python distribution is `memoryledger`. The study tutor it runs under is the demo
 surface, not the product: it exists so there is a person to care about and so the system generates
 realistic memory pressure.
@@ -340,8 +347,8 @@ nothing caches unless a breakpoint says so, placement is load-bearing and the br
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest -q --ignore=tests/review   # 288 passed, 1 xfailed. The CI gate, measured 2026-09-10
-.venv/bin/python -m pytest -q tests/review            # 76 passed. The cross-model review tests, run locally
+.venv/bin/python -m pytest -q --ignore=tests/review   # 299 passed, 1 xfailed. The CI gate, measured 2026-12-14
+.venv/bin/python -m pytest -q tests/review            # 75 passed, 1 skipped. The cross-model review tests, run locally
 ```
 
 ## Running against real providers
