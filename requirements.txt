@@ -8,4 +8,4 @@ tiktoken==0.14.0
 httpx==0.29.0
 anthropic==2.21.0
 openai==3.69.1
-duckdb==1.5.5
+duckdb==2.0.1
