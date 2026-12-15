@@ -47,12 +47,13 @@ information, same answer; the only difference is where the churn sits.
 ## Run it
 
 Clone to running takes about a minute: no credentials, and no network once the tokenizer table is
-cached. Python 3.12 and Node 20. The virtual environment's interpreter is `.venv/bin/python` on
-macOS and Linux and `.venv/Scripts/python.exe` on Windows; every command in this document is
-written in the first form, and the second is a straight substitution.
+cached. Python 3.12 or later and Node 20.19 or later (vite 8's floor). The virtual environment's
+interpreter is `.venv/bin/python` on macOS and Linux and `.venv/Scripts/python.exe` on Windows;
+every command in this document is written in the first form, and the second is a straight
+substitution.
 
 ```bash
-python -m venv .venv                          # any Python 3.12; or: uv venv --python 3.12 .venv
+python -m venv .venv                          # Python 3.12+; or: uv venv --python 3.12 .venv
 .venv/bin/pip install -r requirements.txt     # Windows: .venv\Scripts\pip install -r requirements.txt
 cd web && npm install && npm run build && cd ..
 
