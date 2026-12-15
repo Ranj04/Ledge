@@ -13,7 +13,7 @@
 # indexes beside them. That directory is a volume so a container restart does
 # not wipe the demo's memory.
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Pinned so a rebuild cannot silently pick up a different server. 1.8.0 was the
 # current release on 2026-12-14; bump it deliberately.
